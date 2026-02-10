@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!--
+        Mobile-optimized viewport:
+        - width=device-width: Match screen width
+        - user-scalable=no: Prevent zoom (game needs fixed viewport)
+        - viewport-fit=cover: Extend into notch areas on iOS
+    -->
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+
+    <!--
+        Cordova/Capacitor CSP:
+        - 'self': Allow local resources
+        - 'unsafe-inline': Required for inline styles
+        - 'unsafe-eval': Required by some Cordova plugins
+        - gap: Required by Cordova on iOS
+        - data: Allow data URIs (used by Matter.js renderer)
+    -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' data: gap: 'unsafe-eval' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;">
+
+    <title>Gravity Find</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ======================== -->
+    <!-- START SCREEN             -->
+    <!-- ======================== -->
+    <div id="start-screen">
+        <div class="start-content">
+            <h1 class="game-title">🔍 Gravity Find</h1>
+            <p class="tagline">Tilt your phone to move objects.<br>Find the hidden items!</p>
+            <button id="start-btn" class="btn-primary pulse">START GAME</button>
+            <p class="small">Requires motion sensor permission on iOS</p>
+        </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- GAME HUD (top bar)       -->
+    <!-- ======================== -->
+    <div id="game-hud" class="hidden">
+        <div id="top-bar">
+            <div id="level-info">
+                <span class="label">LEVEL</span>
+                <span id="level-num" class="value">1</span>
+            </div>
+            <div id="items-info">
+                <span class="label">LEFT</span>
+                <span id="items-left" class="value">0</span>
+            </div>
+            <button id="hint-btn" title="Show Hint">💡</button>
+        </div>
+        <div id="target-list">
+            <!-- Target items injected by JS -->
+        </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- VICTORY MODAL            -->
+    <!-- ======================== -->
+    <div id="victory-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="victory-title">🎉 Level Complete!</h2>
+            <p id="victory-msg">You found all the items!</p>
+            <button id="next-level-btn" class="btn-primary">NEXT LEVEL ➜</button>
+        </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- GAME OVER MODAL          -->
+    <!-- ======================== -->
+    <div id="gameover-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🏆 Congratulations!</h2>
+            <p>You completed all levels!</p>
+            <button id="restart-btn" class="btn-primary">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- ======================== -->
+    <!-- MATTER.JS CANVAS HOST    -->
+    <!-- ======================== -->
+    <div id="game-container"></div>
+
+    <!-- Load Matter.js locally (no CDN) -->
+    <script src="js/matter.min.js"></script>
+    <!-- Game Logic -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Keystore (NUNCA commitar senhas!)
+*.jks
+*.keystore
+keystore.properties
+
+# Android build outputs
+android/app/build/
+android/.gradle/
+android/build/
+android/.idea/
+android/local.properties
+android/app/release/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Capacitor generated (pode ser re-gerado com npx cap sync)
+android/app/src/main/assets/public/

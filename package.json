@@ -1,0 +1,26 @@
+{
+  "name": "gravity-find",
+  "version": "1.0.0",
+  "description": "Gravity Find – Hidden Object game with physics and gyroscope",
+  "main": "index.js",
+  "scripts": {
+    "sync": "npx cap sync android",
+    "open": "npx cap open android",
+    "build": "npx cap sync android",
+    "test": "echo \"No test specified\" && exit 1"
+  },
+  "keywords": [
+    "game",
+    "hidden-object",
+    "physics",
+    "capacitor",
+    "mobile"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^8.0.2",
+    "@capacitor/cli": "^8.0.2",
+    "@capacitor/core": "^8.0.2"
+  }
+}
