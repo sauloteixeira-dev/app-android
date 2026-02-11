@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .asset-container {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* App Icon (512x512) */
+        #icon {
+            width: 512px;
+            height: 512px;
+            background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0;
+            /* Play Store expects square, it rounds it */
+        }
+
+        #icon img {
+            width: 300px;
+            height: 300px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Feature Graphic (1024x500) */
+        #feature {
+            width: 1024px;
+            height: 500px;
+            background: linear-gradient(45deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 10%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 10%);
+        }
+
+        .feature-text {
+            font-size: 80px;
+            font-weight: 900;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .floating-obj {
+            position: absolute;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 512x512 Icon -->
+    <div id="icon" class="asset-container">
+        <!-- Using the key.svg we know exists -->
+        <img src="../www/assets/key.svg" alt="Icon">
+    </div>
+
+    <!-- 1024x500 Feature Graphic -->
+    <div id="feature" class="asset-container">
+        <div class="feature-text">Gravity Find</div>
+        <!-- Decorative elements using existing assets -->
+        <img src="../www/assets/coin.svg" class="floating-obj"
+            style="width: 100px; top: 50px; left: 100px; transform: rotate(15deg);">
+        <img src="../www/assets/star.svg" class="floating-obj"
+            style="width: 80px; bottom: 80px; right: 150px; transform: rotate(-20deg);">
+        <img src="../www/assets/gem.svg" class="floating-obj"
+            style="width: 120px; top: 100px; right: 200px; transform: rotate(45deg);">
+    </div>
+
+</body>
+
+</html>
